@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data / artifacts (large, regenerable)
+data/raw/
+data/processed/
+data/features/
+data/backtest/
+data/exports/
+artifacts/
+*.parquet
+*.db
+*.sqlite
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

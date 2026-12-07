@@ -1,0 +1,37 @@
+app:
+  name: "双色球智能预测与概率统计平台"
+  timezone: "Asia/Shanghai"
+  random_seed: 20261207
+
+lottery:
+  red_min: 1
+  red_max: 33
+  red_count: 6
+  blue_min: 1
+  blue_max: 16
+  blue_count: 1
+  single_bet_price: 2
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  features_dir: "data/features"
+  backtest_dir: "data/backtest"
+  exports_dir: "data/exports"
+  db_path: "data/ssq.sqlite"
+  draws_parquet: "data/processed/draws.parquet"
+  quality_report: "data/processed/data_quality_report.json"
+  log_dir: "artifacts/reports/logs"
+
+data:
+  storage: "parquet_sqlite"
+  primary_source: "official_cwl"
+  # 备用 JSON/CSV 导入源（BackupJsonSource 使用；init/update 默认走 github_yearly）
+  backup_source_enabled: true
+  backup_source_path: "data/exports/backup_draws.csv"
+  request_timeout_seconds: 20
+  max_retries: 3
+  request_interval_seconds: 1.5
+  page_size: 100
+  # 预留：当前增量按整年区间全量回拉，已覆盖对近期期的修订检查
+  recent_refetch_count: 10

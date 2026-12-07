@@ -1,0 +1,29 @@
+models:
+  random:
+    enabled: true
+  frequency:
+    enabled: true
+  multi_window:
+    weights: null        # null => 等权基线
+  bayesian:
+    enabled: true
+  xgboost:
+    enabled: false       # 阶段4启用
+    params:
+      n_estimators: 300
+      max_depth: 4
+      learning_rate: 0.05
+      subsample: 0.8
+      colsample_bytree: 0.8
+
+backtest:
+  min_train_draws: 500
+  retrain_interval: 1
+  holdout_ratio: 0.2
+  random_baseline_runs: 10000
+
+prediction:
+  candidate_count: 5
+  max_candidate_count: 10
+  diversify_candidates: true
+  default_seed: 20261207

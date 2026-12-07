@@ -1,0 +1,7 @@
+[client]
+# 隐藏右上角工具栏（含 Deploy 发布按钮与汉堡菜单），避免误点公开部署
+toolbarMode = "minimal"
+
+[server]
+# 关闭使用统计
+headless = true
